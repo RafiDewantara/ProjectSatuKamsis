@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CipherText — Enkripsi AES-CBC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>CipherText <span class="badge">AES-CBC</span></h1>
+    <p>Enkripsi teks menggunakan Block Cipher — Mode CBC (Cipher Block Chaining)</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ① Info Mode -->
+  <div class="card">
+    <div class="card-title">Informasi Mode</div>
+    <div class="mode-info">
+      Algoritma: <span>AES-256</span> &nbsp;|&nbsp;
+      Mode: <span>CBC (Cipher Block Chaining)</span> &nbsp;|&nbsp;
+      IV: <span>16 byte acak</span> &nbsp;|&nbsp;
+      Padding: <span>PKCS#7 (otomatis)</span><br>
+      Setiap blok di-<span>XOR</span> dengan ciphertext blok sebelumnya sebelum dienkripsi — mencegah pola berulang pada plaintext yang sama.
+    </div>
+  </div>
+
+  <!-- ② Kelola Kunci -->
+  <div class="card">
+    <div class="card-title">① Kelola Kunci</div>
+    <div class="key-row">
+      <div class="field">
+        <label>Kunci AES-256 (Base64)</label>
+        <input type="text" id="key-display" readonly placeholder="Klik 'Generate Kunci' untuk membuat kunci baru...">
+      </div>
+      <button class="btn-primary" onclick="handleGenerateKey()">Generate Kunci</button>
+    </div>
+    <div id="key-error" class="error-msg"></div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="handleExportKey()">Salin Kunci</button>
+      <button class="btn-ghost" onclick="handleImportKey()">Muat Kunci dari Input</button>
+    </div>
+  </div>
+
+  <!-- ③ Enkripsi -->
+  <div class="card">
+    <div class="card-title">② Enkripsi Teks</div>
+    <div class="field">
+      <label>Teks / Nama yang akan dienkripsi</label>
+      <textarea id="plaintext" placeholder="Contoh: Budi Santoso, atau kalimat apa pun..."></textarea>
+    </div>
+    <div class="field">
+      <label>Hasil enkripsi (Base64 — IV sudah tergabung)</label>
+      <textarea id="ciphertext-output" readonly placeholder="Hasil enkripsi akan muncul di sini..."></textarea>
+    </div>
+    <div id="enc-error" class="error-msg"></div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="handleEncrypt()">Enkripsi</button>
+      <button class="btn-ghost" onclick="copyCiphertext()">Salin Hasil</button>
+      <button class="btn-ghost" onclick="clearAll()">Bersihkan</button>
+    </div>
+  </div>
+
+  <!-- ④ Dekripsi -->
+  <div class="card">
+    <div class="card-title">③ Dekripsi Teks</div>
+    <div class="field">
+      <label>Ciphertext (Base64) — tempel hasil enkripsi di sini</label>
+      <textarea id="ciphertext-input" placeholder="Tempel ciphertext Base64 di sini..."></textarea>
+    </div>
+    <div class="field">
+      <label>Hasil dekripsi (plaintext asli)</label>
+      <textarea id="plaintext-output" readonly placeholder="Teks asli akan muncul setelah dekripsi..."></textarea>
+    </div>
+    <div id="dec-error" class="error-msg"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="handleDecrypt()">Dekripsi</button>
+    </div>
+  </div>
+
+  <!-- ⑤ Hash SHA-256 -->
+  <div class="card">
+    <div class="card-title">④ Hash SHA-256</div>
+    <div class="field">
+      <label>Teks yang akan di-hash</label>
+      <input type="text" id="hash-input" placeholder="Masukkan teks untuk dihash...">
+    </div>
+    <div id="hash-output" class="hash-value">— hash akan muncul di sini —</div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="handleHash()">Hitung Hash</button>
+      <button class="btn-ghost" onclick="copyHash()">Salin Hash</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Web Crypto API &nbsp;·&nbsp; AES-CBC Mode &nbsp;·&nbsp; Block Cipher — Tugas Kriptografi
+</footer>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
